@@ -35,7 +35,8 @@ h:["Longueurs égales des deux côtés","Fondu sans marche","Contours nets","Coi
 f:["Base droite et régulière","Dégradé sans trou ni marche","Longueur retirée respectée","Brushing et volume égaux",...COM],
 c:["Sections nettes","Racines toutes couvertes","Peau et contour propres","Produit bien dosé et rincé",...COM],
 e:["Séparations nettes","Bigoudis bien sur leur base","Tension régulière","Pointes bien à plat",...COM],
+s:["Eau à bonne température, visage sec","Massage régulier","Frange symétrique","Longueur juste à sec",...COM],
 b:["Mèches régulières","Racines décollées","Longueurs lisses ou bien ondulées","Pointes dans le même sens",...COM],
 g:["Points faibles retravaillés","Geste plus régulier","Bonne posture, dos droit","Résultat net en photo",...COM]},
-PT="bhcfehhfeccfghcfgggggb";
+PT="fffhsbhfhcceecfhgggggb";
 const GS=[["Le cheveu et la peau",["tige","couches","pilo","cycle","epid"]],["La tête et le visage",["crane","visage","profil"]],["Les produits",["tensio","micelle","ph","picto"]],["La couleur",["cercle","tons","reflet","code"]],["La vente",["com"]]];

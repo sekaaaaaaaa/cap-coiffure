@@ -50,6 +50,15 @@ dialog{border:0;padding:0;margin:0 auto;width:100%;max-width:640px;height:100%;m
 .pt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pt button{box-shadow:none;border:1.5px solid var(--vin);background:#fff;padding:6px}.pt button[aria-pressed=true]{background:var(--vin);color:#fff}
 .dc{background:var(--card);box-shadow:var(--sh);border-radius:4px;padding:12px 14px;margin:0 0 14px}.dc dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0 0}.dc dt{color:var(--soft)}.dc dd{margin:0;font-weight:600}
 dialog:not(.cor) .an{display:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 16px;background:#f8f4eacc;border-radius:6px;padding:4px;box-shadow:var(--sh)}.seg button{background:none;box-shadow:none;padding:8px 4px}.seg button[aria-pressed=true]{background:var(--vin);color:#fff}
+.li{width:100%;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;text-align:left;background:none;box-shadow:none;border-radius:0;border-top:1px solid #35111d22;padding:11px 12px 11px 14px;min-height:62px;line-height:1.25}.li>b{font:400 20px/1 Gloock,Georgia,serif;color:var(--vin);text-align:center}.li small{display:block;font-weight:400;margin-top:2px}
+.le h2{border-top:1.5px solid #35111d2b;padding-top:24px;margin-top:28px}.le>h2:first-of-type{border:0;padding-top:0}.le p,.le li{font-size:17px;line-height:1.5}.le ul,.le ol{padding-left:22px;margin:8px 0 16px}.le li{margin:0 0 8px}.le ul li::marker{color:var(--vin)}.le ol li::marker{color:var(--vin);font-weight:700}
+.le svg{display:block;width:100%;max-width:440px;margin:12px auto 16px;background:#fdfbf5;border-radius:4px;padding:10px}
+.tb{overflow-x:auto;margin:10px 0 18px;border-radius:4px;box-shadow:var(--sh)}.tb table{border-collapse:collapse;width:100%;background:#fdfbf5;font-size:15px;line-height:1.35}.tb th{background:var(--vin);color:#fff;text-align:left;font-weight:600;padding:9px 10px}.tb td{padding:9px 10px;border-top:1px solid #35111d1f;vertical-align:top;overflow-wrap:break-word}.tb td:first-child{font-weight:600}
+.bx{border-radius:4px;padding:13px 15px;margin:14px 0 18px;line-height:1.45}.bx b.k{display:block;margin-bottom:3px}.bx.w{background:var(--rose)}.bx.i{background:#dbe3cc}.bx.e{background:var(--vin);color:#fff}
+.gd{background:var(--card) url(papier.jpg) center/500px;border-radius:4px;box-shadow:var(--sh);margin:12px 0 16px}.gd>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;min-height:60px;line-height:1.25}.gd>summary::-webkit-details-marker{display:none}.gd>summary small{display:block;font-weight:400}.gd>summary svg{transform:rotate(90deg);background:none;padding:0;margin:0;width:22px}.gd[open]>summary svg{transform:rotate(-90deg)}.gd>div{padding:0 16px 10px}
+.toc{display:flex;gap:8px;overflow-x:auto;margin:14px -4px 6px;padding:4px}.toc button{flex:none;min-height:44px;padding:8px 13px;font-size:15px;background:#fdfbf5}
+.cb{width:100%;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin:0 0 10px;line-height:1.25;min-height:60px}.cb small{display:block;font-weight:400;color:inherit}
 .big1{min-height:calc(100dvh - 235px)}
 #schemas h3{font:400 20px/1.2 Gloock,Georgia,serif;color:var(--vin);margin:22px 0 10px}
 .gr{background:var(--card) url(papier.jpg) center/500px;border-radius:4px;margin-bottom:10px;box-shadow:var(--sh);overflow:hidden}.gr summary{list-style:none;cursor:pointer;min-height:84px;display:grid;grid-template-columns:62px 1fr 38px;align-items:center;gap:13px}.gr summary::-webkit-details-marker{display:none}.gr summary b{display:block;font-size:17.5px;line-height:1.2}.gr summary span{padding:11px 0}.gr summary small{display:block;margin-top:3px}.gr summary svg{transform:rotate(90deg)}.gr[open] summary svg{transform:rotate(-90deg)}.gr .sj{border-top:1px solid #35111d22}.gr .sj h3{margin-top:0}
@@ -92,7 +101,8 @@ dialog:not(.cor) .an{display:none}
 </div>
 <div class="nums" id="nums"></div>
 <button class="go" id="goNext" style="width:100%;min-height:78px;text-align:left;margin-top:14px;font-size:18px;line-height:1.25"></button>
-<div class="card" style="padding:14px 16px 16px;margin-top:16px"><h3 style="margin:0 0 4px">Fatiguée ce soir ?</h3><p id="qtxt"></p><div class="two"><button data-quick="10">10 minutes</button><button data-quick="15">15 minutes</button></div></div>
+<div class="seg"><button data-go2="jour" aria-pressed="true">Cette semaine</button><button data-go2="prog">Tout le programme</button></div>
+<div class="card" style="padding:14px 16px 16px;margin-top:4px"><h3 style="margin:0 0 4px">Fatiguée ce soir ?</h3><p id="qtxt"></p><div class="two"><button data-quick="10">10 minutes</button><button data-quick="15">15 minutes</button></div></div>
 <h2 id="wktitle"></h2>
 <div class="card" id="today"></div>
 <div id="late"></div>
@@ -110,8 +120,9 @@ details:nth-child(3n) .tile{background-position:20% 80%}details:nth-child(3n+1) 
 .dots{display:flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--vin)}.dots i.on{background:var(--vin)}
 details.cur{outline:3px solid var(--vin)}
 </style>
-<div class="head"><div style="background-image:url(vin.jpg)"><h1>Mon programme</h1><p>On part de zéro : deux cours et une pratique par semaine. Touche une semaine, puis une séance, pour voir exactement quoi faire.</p></div></div>
-<h2>Apprendre toute la théorie, avant fin avril</h2><div id="p1"></div>
+<div class="head"><div style="background-image:url(vin.jpg)"><h1>Mon programme</h1><p>Dans l'ordre de ta formation : deux cours et une pratique par semaine. Touche une semaine, puis une séance, pour voir exactement quoi faire.</p></div></div>
+<div class="seg"><button data-go2="jour">Cette semaine</button><button data-go2="prog" aria-pressed="true">Tout le programme</button></div>
+<h2 style="margin-top:22px">Apprendre toute la théorie, avant fin avril</h2><div id="p1"></div>
 <h2>Réviser à fond, jusqu'au 30 mai</h2><div id="p2"></div>
 <h2>À préparer pour l'examen</h2><div class="card" id="prep"></div>
 <h2>Les épreuves professionnelles</h2>
@@ -124,6 +135,13 @@ details.cur{outline:3px solid var(--vin)}
 <div><b>Oral de vente et questions</b><span>20 min</span><small>60 points.</small></div>
 </div>
 <p><small>D'après une notice d'académie 2026. Vérifie les consignes de ta convocation.</small></p>
+</section>
+
+<section id="v-cours" hidden>
+<div class="head"><div style="background-image:url(lin.jpg);color:var(--ink);text-shadow:0 0 10px #dfe3d2,0 0 4px #dfe3d2"><h1>Mes cours</h1><p style="max-width:22ch">Tout ton programme, dans l'ordre de ta formation.</p></div><img src="fleur.svg" alt=""></div>
+<input class="f" id="findc" type="search" placeholder="Chercher un mot dans les cours" aria-label="Chercher un mot dans les cours" style="margin-bottom:14px">
+<div id="cours"></div>
+<p><small>Leçons écrites d'après tes cours, avec les erreurs corrigées. Les évaluations et les vidéos restent dans ton appli de formation.</small></p>
 </section>
 
 <section id="v-fiches" hidden>
@@ -182,6 +200,7 @@ details.cur{outline:3px solid var(--vin)}
 </style>
 <div class="head"><div style="background-image:url(lin.jpg);color:var(--ink);text-shadow:0 0 10px #dfe3d2,0 0 4px #dfe3d2"><h1>Ma pratique</h1><p style="max-width:22ch">Ton carnet du mercredi et ton chrono d'épreuve.</p></div><img src="fleur.svg" alt=""></div>
 <h2 style="margin-top:0">Mon carnet</h2><div id="carnet"></div>
+<h2>Mes gestes, pas à pas</h2><p>Chaque technique expliquée du début à la fin.</p><div id="gestes"></div>
 <h2>Mon chrono</h2><p>Choisis une épreuve et entraîne-toi en temps réel.</p>
 <div class="pick" id="pick"></div>
 <div class="card watch"><div id="clock">0:00</div>
@@ -193,7 +212,7 @@ details.cur{outline:3px solid var(--vin)}
 </section>
 </main>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
-<nav id="nav"><button data-v="jour"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Semaine</button><button data-v="prog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>Planning</button><button data-v="fiches"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h12v14H8zM4 7v14h12M11 8h6M11 12h4"/></svg>Fiches</button><button data-v="exam"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20H5V4h12v6M8 8h6M8 12h3M13 17l6.5-6.5 2 2L15 19l-2.6.6z"/></svg>Examen</button><button data-v="vision"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15" cy="8.5" r="1.3"/></svg>Vision</button><button data-v="chrono"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 3h4"/></svg>Pratique</button></nav>
+<nav id="nav"><button data-v="jour"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Semaine</button><button data-v="cours"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9.5 4.3 6 4 3 4.6V19c3-.6 6.500-.3 9 1.400 2.500-1.700 6-2 9-1.400V4.600C18 4 14.500 4.300 12 6zM12 6v14.400"/></svg>Cours</button><button data-v="fiches"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h12v14H8zM4 7v14h12M11 8h6M11 12h4"/></svg>Fiches</button><button data-v="exam"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20H5V4h12v6M8 8h6M8 12h3M13 17l6.5-6.5 2 2L15 19l-2.6.6z"/></svg>Examen</button><button data-v="chrono"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 3h4"/></svg>Pratique</button><button data-v="vision"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15" cy="8.5" r="1.3"/></svg>Vision</button></nav>
 <script src="data.js"></script>
 <script src="sujets.js"></script>
 <script src="sujets2.js"></script>
@@ -202,6 +221,9 @@ details.cur{outline:3px solid var(--vin)}
 <script src="sujets4.js"></script>
 <script src="sujets5.js"></script>
 <script src="schemas.js"></script>
+<script src="gestes.js"></script>
+<script src="cours.js"></script>
+<script src="ordre.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -233,10 +255,10 @@ const arrow='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke=
 const pmin=i=>PR[i][2].reduce((a,x)=>a+x[0],0),dur=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
 const split=k=>{const m=/^w(\d+)([pab]|f\d)$/.exec(k);return[+m[1],m[2]]};
 const fp=f=>f.slice(1).split('.').map(Number),num=i=>GR.flatMap(g=>g[2]).indexOf(i)+1,sjn=f=>`Sujet blanc ${num(fp(f)[0])}, partie ${fp(f)[1]+1}`;
-const tname=k=>{const[i,x]=split(k);return x==='p'?PR[i][0]:x==='a'?name(W[i][0]):x==='b'?name(W[i][1]):(f=>f[0]==='#'?sjn(f):'Fiche '+K[f][0])(FI[i][x[1]-1])};
+const tname=k=>{const[i,x]=split(k);return x==='p'?PR[i][0]:x==='a'?name(W[i][0]):x==='b'?name(W[i][1]):(f=>f[0]==='#'?sjn(f):f[0]==='@'?'Découvrir : '+CO[f.slice(1)][0]:'Fiche '+K[f][0])(FI[i][x[1]-1])};
 const twhen=k=>{const[i,x]=split(k);return x==='p'?`Mercredi matin, pratique, ${dur(pmin(i))}`:x==='a'?'Mercredi après-midi, '+(TH[i][0][0]==='ecrit'?'2 h':'1 h 30'):x==='b'?'Dimanche matin, 2 h':'Un jour de travail, 30 min'};
 const task=(k,now,extra)=>`<div class="t${now?' now':''}"><input type="checkbox" data-k="${k}" aria-label="${esc(tname(k))}, fait"${get(k)?' checked':''}><button data-open="${k}"><b>${esc(tname(k))}</b><small>${extra||twhen(k)}</small>${arrow}</button></div>`;
-const ORD=['p','a','f1','f2','f3','b'];
+const ORD=['f1','f2','p','a','f3','b'];
 function next(){const c=wk(),d=new Date().getDay(),started=midnight()>=dateOf(0),o=started&&d===3?['p','a','f1','f2','f3','b']:started&&d===0?['b','a','p','f1','f2','f3']:['f1','f2','f3','a','b','p'],k=o.map(x=>`w${c}${x}`).find(x=>!get(x));return k}
 function rows(i,cur){const n=cur&&midnight()>=dateOf(i)?next():'';return ORD.map(x=>task(`w${i}${x}`,`w${i}${x}`===n)).join('')}
 function stats(){let c=0,pr=0,wd=0;W.forEach((w,i)=>{if(get(`w${i}a`))c+=PLAN[i][0][1];if(get(`w${i}b`))c+=PLAN[i][1][1];if(get(`w${i}p`))pr++;if(full(i))wd++});return{c,pr,wd}}
@@ -253,16 +275,41 @@ function braid(){const mix=(a,b,k)=>a.map((p,i)=>[p[0]*(1-k)+b[i][0]*k,p[1]*(1-k
  $('braid').innerHTML=o}
 const x30=k=>{const[i,x]=split(k);return x==='p'?dur(pmin(i)):x==='a'?(TH[i][0][0]==='ecrit'?'2 h':'1 h 30'):x==='b'?'2 h':'30 min'};
 const read=k=>FI.some((f,i)=>f.some((q,j)=>q===k&&get(`w${i}f${j+1}`)));
-function fiches(){const q=$('find').value.trim().toLowerCase();$('fiches').innerHTML=Object.keys(K).filter(k=>K[k][0].toLowerCase().includes(q)).map(k=>`<button class="fi${read(k)?' ok':''}" data-fi="${k}"><i></i><span>${esc(K[k][0])}<small>${src(k)}, ${K[k][2].length} questions${read(k)?', déjà révisée':''}</small></span>${arrow}</button>`).join('')||'<p>Aucune fiche à ce nom.</p>'}
+const li=(a,n,t,sub,ok)=>`<button class="li" ${a}><b>${ok?'✓':n}</b><span>${esc(t)}<small>${sub}</small></span>${arrow}</button>`;
+const grp=(id,L,q)=>{const was=[...document.querySelectorAll(`#${id} details`)];$(id).innerHTML=L.map(([t,d,rows,done],j)=>rows.length?`<details class="gr"${q||(was.length===L.length?was[j]?.open:j===L.findIndex(x=>x[3]<x[2].length))?' open':''}><summary><i class="tile${j%2?'':' r'}">${j+1}</i><span><b>${t}</b><small>${d}<br>${done} sur ${rows.length}</small></span>${arrow}</summary>${rows.join('')}</details>`:'').join('')||'<p>Rien à ce nom.</p>'};
+function fiches(){const q=plain($('find').value),m=k=>!q||plain(K[k][0]).includes(q),row=(k,n)=>li(`data-fi="${k}"`,n,K[k][0],K[k][2].length+' questions'+(read(k)?', déjà révisée':''),read(k));
+ grp('fiches',[...LV.map(([t,d,L])=>{const M=L.filter(m);return[t,d,M.map(k=>row(k,LC.indexOf(k)+1)),M.filter(read).length]}),["Avant l'examen","Ce qui tombe à chaque fois",m('reflexe')?[row('reflexe','★')]:[],read('reflexe')?1:0]],q)}
+function lcours(){const q=plain($('findc').value),m=k=>!q||plain(CO[k][0]+' '+CO[k][2]).includes(q);grp('cours',LV.map(([t,d,L])=>{const M=L.filter(m);return[t,d,M.map(k=>li(`data-co="${k}"`,LC.indexOf(k)+1,CO[k][0],`${CO[k][1]} min de lecture`,get('l'+k))),M.filter(k=>get('l'+k)).length]}),q);
+ $('gestes').innerHTML='<details class="gd"><summary><span>Voir les techniques<small>'+Object.keys(GU).length+' gestes expliqués</small></span>'+arrow+'</summary><div style="padding:0 0 4px">'+Object.keys(GU).map((k,i)=>li(`data-gu="${k}"`,i+1,GU[k][0],GU[k][1]+' min')).join('')+'</div></details>'}
+// Mini mise en page des leçons
+const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
+function page(t){let o='',L=t.split('\n'),i=0,h=0;while(i<L.length){const l=L[i];
+ if(!l.trim()){i++;continue}
+ if(l.startsWith('## ')){o+=`<h2 id="s${h++}">${inl(l.slice(3))}</h2>`;i++}
+ else if(l[0]==='|'){const R=[];while(L[i]?.[0]==='|')R.push(L[i++].slice(1).replace(/\|$/,'').split('|'));const n=Math.max(...R.map(x=>x.length));o+=`<div class="tb"><table>${R.map((x,a)=>'<tr>'+Array.from({length:n},(_,c)=>`<t${a?'d':'h'}>${inl(x[c]??'')}</t${a?'d':'h'}>`).join('')+'</tr>').join('')}</table></div>`}
+ else if(l.startsWith('- ')){let u='';while(L[i]?.startsWith('- '))u+=`<li>${inl(L[i++].slice(2))}</li>`;o+=`<ul>${u}</ul>`}
+ else if(/^\d+\. /.test(l)){const st=parseInt(l);let u='';while(/^\d+\. /.test(L[i]||''))u+=`<li>${inl(L[i++].replace(/^\d+\. /,''))}</li>`;o+=`<ol start="${st}">${u}</ol>`}
+ else if(l.startsWith('@fig ')){o+=FIG[l.slice(5).trim()];i++}
+ else if(l.startsWith('@guide ')){o+=geste(l.slice(7).trim());i++}
+ else if(/^[!*=] /.test(l)){const c=l[0];o+=`<div class="bx ${c==='!'?'w':c==='='?'e':'i'}"><b class="k">${c==='!'?'Attention':c==='='?"À l'examen":'Astuce'}</b>${inl(l.slice(2))}</div>`;i++}
+ else{o+=`<p>${inl(l)}</p>`;i++}}return o}
+const geste=(k,op)=>`<details class="gd"${op?' open':''}><summary><span>${esc(GU[k][0])}<small>Pas à pas</small></span>${arrow}</summary><div class="le">${page(GU[k][2])}</div></details>`;
+const cbtn=k=>`<button class="go cb" data-co="${k}"><span>${esc(CO[k][0])}<small>Ouvrir le cours, ${CO[k][1]} min</small></span>${arrow}</button>`;
+let ST=[];
+function into(h,keep){if(keep&&D.open)ST.push([[...D.childNodes],D.scrollTop]);else ST=[];back=null;X=null;D.classList.remove('cor');D.innerHTML=h;if(!D.open)D.showModal();D.scrollTop=0;document.documentElement.style.overflow='hidden'}
+const quit=()=>ST.length?'<button data-ret>Retour</button>':'<button data-x>Fermer</button>';
+function lecon(k,keep){const n=LC.indexOf(k),nx=LC[n+1],T=[...CO[k][2].matchAll(/^## (.+)$/gm)].map(m=>m[1]);if(keep&&D.open)ST.push([[...D.childNodes],D.scrollTop]);else ST=[];const st=ST;
+ const h=`<div class="dh">${quit()}<h1 id="dt">${esc(CO[k][0])}</h1><p>${LV.find(l=>l[2].includes(k))[0]}, cours ${n+1} sur ${LC.length}, ${CO[k][1]} min</p></div><div class="db"><div class="toc">${T.map((t,i)=>`<button data-to="${i}">${esc(t.replace(/\*/g,''))}</button>`).join('')}</div><div class="le">${page(CO[k][2])}</div><h2>Et maintenant</h2><button class="cb" data-fi2="${k}"><span>Ma fiche et ses questions<small>Pour vérifier que c'est retenu</small></span>${arrow}</button>${nx&&!ST.length?`<button class="cb" data-co="${nx}" data-nx="1"><span>Cours suivant<small>${esc(CO[nx][0])}</small></span>${arrow}</button>`:''}</div><div class="df"><button class="go" data-lu="${k}">${get('l'+k)?'Cours déjà lu ✓':"J'ai lu ce cours"}</button></div>`;into(h);ST=st}
+function gopen(k){into(`<div class="dh"><button data-x>Fermer</button><h1 id="dt">${esc(GU[k][0])}</h1><p>${GU[k][1]} min</p></div><div class="db le" style="padding-top:14px">${page(GU[k][2])}</div>`)}
 const QA=L=>L.map(([q,a,g])=>`<details class="qa"><summary>${esc(q)}${g?FIG[g]:''}</summary><p>${esc(a)}</p></details>`).join('');
 const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'),FB=k=>`<h2>${esc(K[k][0])}</h2><ul>${K[k][1].map(p=>`<li>${md(p)}</li>`).join('')}</ul>`,FQ=k=>QA(K[k][2].length>10?mix(8,wk()+1,[k]):K[k][2]);
 const mix=(n,seed,keys)=>{const all=keys.flatMap(k=>K[k][2]);let r=seed*97+13;const o=[...all];for(let i=o.length-1;i>0;i--){r=(r*1103+12345)%65536;const j=r%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o.slice(0,n)};
 function plan(k){const[i,x]=split(k);
- if(x==='p'){const p=PR[i];return{t:p[0],m:p[1]+(VID[i]?` Vidéo à regarder juste avant : « ${VID[i]} », dans ton appli de formation.`:''),s:p[2],ok:p[3],h:faible()?`<h2>À surveiller</h2><p>Ton point le plus fragile jusqu'ici : <b>${esc(faible())}</b>.</p>`:''}}
- if(x[0]==='f'){const f=FI[i][x[1]-1];if(f[0]==='#')return{x:f};return{t:'Fiche '+K[f][0],m:'Ta fiche, une feuille blanche, un stylo.',s:[[8,'Lis les points à retenir ci-dessous, à voix haute.'],[7,'Cache-les et écris tout ce dont tu te souviens.'],[10,'Réponds aux questions avant de regarder la réponse.'],[5,'Recopie seulement ce que tu as raté.']],ok:'Tu réponds à toutes les questions sans regarder.',h:FB(f)+'<h2>Questions</h2>'+FQ(f)}}
+ if(x==='p'){const p=PR[i];return{t:p[0],m:p[1]+(VID[i]?` Pour voir le geste en vidéo : « ${VID[i]} », dans ton appli de formation.`:''),s:p[2],ok:p[3],h:`<h2>Comment faire, geste par geste</h2><p>Lis avant de commencer, puis garde-le ouvert à côté de toi.</p>`+GP[i].map((k,j)=>geste(k,!j)).join('')+(faible()?`<h2>À surveiller</h2><p>Ton point le plus fragile jusqu'ici : <b>${esc(faible())}</b>.</p>`:'')}}
+ if(x[0]==='f'){const f=FI[i][x[1]-1];if(f[0]==='#')return{x:f};if(f[0]==='@'){const c=f.slice(1);return{t:'Découvrir : '+CO[c][0],m:'Rien à préparer. Installe-toi tranquillement.',c:[c],s:[[20,'Lis le cours une première fois, sans rien apprendre.'],[10,'Écris 3 choses que tu as comprises et 1 question.']],ok:'Tu sais dire en une phrase de quoi parle le cours.'}}return{t:'Fiche '+K[f][0],m:'Ta fiche, une feuille blanche, un stylo.',c:CO[f]?[f]:[],s:[[8,'Lis les points à retenir ci-dessous, à voix haute.'],[7,'Cache-les et écris tout ce dont tu te souviens.'],[10,'Réponds aux questions avant de regarder la réponse.'],[5,'Recopie seulement ce que tu as raté.']],ok:'Tu réponds à toutes les questions sans regarder.',h:FB(f)+'<h2>Questions</h2>'+FQ(f)}}
  const[y,z,z2]=TH[i][x==='a'?0:1],zs=TH[i][x==='a'?0:1].slice(1),b=x==='b',t=name(W[i][x==='a'?0:1]),k2=[].concat(z??[]);
- if(y==='cours')return{t,m:"L'appli de formation, un cahier, un stylo.",s:b?[[60,"Suis le cours en entier. Note seulement les mots que tu ne connais pas."],[25,'Compare avec les points ci-dessous et ajoute à la main ce que ton cours dit en plus.'],[20,'Réponds aux questions sans regarder.'],[15,'Recopie les réponses ratées en haut de ta page.']]:[[45,"Suis le cours en entier. Note seulement les mots que tu ne connais pas."],[20,'Compare avec les points ci-dessous et ajoute ce que ton cours dit en plus.'],[15,'Réponds aux questions sans regarder.'],[10,'Recopie les réponses ratées en haut de ta page.']],ok:"Tu peux expliquer le cours à quelqu'un en 2 minutes.",h:zs.map(FB).join('')+'<h2>Questions</h2>'+zs.map(FQ).join('')};
- if(y==='rev')return{t,m:'Les fiches ci-dessous, une feuille blanche.',s:[[b?45:30,'Lis les fiches une par une.'],[b?40:35,'Écris de mémoire les points de chaque fiche.'],[b?35:25,'Réponds aux questions, recopie les ratées.']],ok:'Au moins 8 réponses justes sur 10.',h:k2.map(FB).join('')+'<h2>Questions</h2>'+k2.map(FQ).join('')};
+ if(y==='cours')return{t,m:"Un cahier, un stylo. Tout le cours est ici.",c:zs,s:b?[[55,"Lis le cours en entier, partie par partie. Note seulement les mots nouveaux."],[25,"Ferme-le et écris les grandes idées de mémoire. Refais les schémas à la main."],[20,'Compare avec la fiche ci-dessous et complète.'],[20,'Réponds aux questions, recopie les ratées en haut de ta page.']]:[[40,"Lis le cours en entier, partie par partie. Note seulement les mots nouveaux."],[20,"Ferme-le et écris les grandes idées de mémoire. Refais les schémas à la main."],[15,'Compare avec la fiche ci-dessous et complète.'],[15,'Réponds aux questions, recopie les ratées en haut de ta page.']],ok:"Tu peux expliquer le cours à quelqu'un en 2 minutes.",h:zs.map(FB).join('')+'<h2>Questions</h2>'+zs.map(FQ).join('')};
+ if(y==='rev')return{t,m:'Les fiches ci-dessous, une feuille blanche.',c:k2.filter(k=>CO[k]),s:[[b?45:30,'Lis les fiches une par une.'],[b?40:35,'Écris de mémoire les points de chaque fiche.'],[b?35:25,'Réponds aux questions, recopie les ratées.']],ok:'Au moins 8 réponses justes sur 10.',h:k2.map(FB).join('')+'<h2>Questions</h2>'+k2.map(FQ).join('')};
  if(y==='eval')return{t,m:"L'appli de formation, au calme, connexion stable.",s:z2?[[45,`Suis ${z2[0]==='l'?z2:'le cours « '+z2+' »'} et relis sa fiche.`],[35,'Réponds aux questions ci-dessous.'],[40,"Passe l'évaluation dans l'appli de formation."]]:[[b?50:35,'Réponds aux questions ci-dessous.'],[b?20:15,'Relis les fiches des questions ratées.'],[b?50:40,"Passe l'évaluation dans l'appli de formation."]],ok:"L'évaluation est validée dans l'appli.",h:'<h2>Questions pour te préparer</h2>'+QA(mix(15,i,k2))};
  if(y==='ecrit')return{t:'Écrit blanc',m:'Des feuilles, un stylo, le téléphone en silencieux.',s:[[90,'Réponds par écrit aux 25 questions, avec une phrase complète à chaque fois.'],[20,'Ouvre les réponses et corrige en rouge.'],[10,'Note les 3 fiches les moins sues pour la prochaine séance.']],ok:'18 réponses justes ou plus sur 25.',h:'<h2>Ton sujet</h2>'+QA(mix(25,i+3,Object.keys(K)))};
  if(y==='oral'){const o=ORAL[z];return{t,m:'Une personne qui joue le client, un produit posé sur la table.',s:[[15,'Relis les fiches Vente et Relation client.'],[10,"Lis la situation, prépare tes questions et 2 arguments."],[10,'Joue la vente en entier, sans aide.'],[10,"Réponds à 3 questions ci-dessous comme devant le jury."],[45,'Recommence 3 fois, en changeant une objection.'],[30,'Note les phrases qui ont bien marché.']],ok:'Accueil, 2 questions, reformulation, 2 arguments, conclusion : rien ne manque.',h:`<h2>La situation</h2><p>${esc(o[0])}</p><h2>Idées pour t'aider</h2><ul>${o[1].map(v=>`<li>${esc(v)}</li>`).join('')}</ul><h2>Questions du jury</h2>`+QA(mix(6,i,['act','comm','vente','relation','esp']))}}
@@ -275,7 +322,7 @@ function plan(k){const[i,x]=split(k);
  return{t,m:'Mallette, convocation, téléphone.',s:[[30,'Relis la convocation : heure, adresse, papiers demandés.'],[40,'Mallette : ciseaux, peignes, pinces, brosses, bigoudis, papiers, bol, pinceau, gants, sèche-cheveux, serviettes, produits.'],[20,"Appelle les 2 modèles et les 2 remplaçants : heure, lieu, repousses, longueur."],[30,'Prépare le trajet et la tenue.']],ok:'Tout est dans le sac, les modèles ont confirmé.'}}
 const D=$('dlg');let back=null;
 function sheet(k,f){const p=f?{t:K[f][0],h:FB(f)+'<h2>Questions</h2>'+QA(K[f][2])}:plan(k);if(p.x)return exam(p.x,k);D.classList.remove('cor');back=document.activeElement?.dataset?.open?`[data-open="${k}"]`:null;
- D.innerHTML=`<div class="dh"><button data-x>Fermer</button><h1 id="dt">${esc(p.t)}</h1>${k?`<p>${twhen(k)}</p>`:`<p>${src(f)}</p>`}</div><div class="db">${p.m?`<h2>Sur la table</h2><p>${esc(p.m)}</p>`:''}${p.s?`<h2>Ce que tu fais</h2><ol class="st">${p.s.map(([m,t])=>`<li><label><input type="checkbox"><span>${esc(t)}</span><b>${dur(m)}</b></label></li>`).join('')}</ol>`:''}${p.ok?`<h2>C'est réussi si</h2><p class="okk">${esc(p.ok)}</p>`:''}${p.h||''}</div>${k?`<div class="df"><button class="go" data-done="${k}">${get(k)?'Déjà fait, fermer':"C'est fait"}</button></div>`:''}`;
+ if(f&&CO[f])p.c=[f];ST=[];D.innerHTML=`<div class="dh"><button data-x>Fermer</button><h1 id="dt">${esc(p.t)}</h1>${k?`<p>${twhen(k)}</p>`:`<p>${src(f)}</p>`}</div><div class="db">${p.m?`<h2>Sur la table</h2><p>${esc(p.m)}</p>`:''}${p.c?.length?`<h2>${p.c.length>1?'Tes cours':'Ton cours'}</h2>${p.c.map(cbtn).join('')}`:''}${p.s?`<h2>Ce que tu fais</h2><ol class="st">${p.s.map(([m,t])=>`<li><label><input type="checkbox"><span>${esc(t)}</span><b>${dur(m)}</b></label></li>`).join('')}</ol>`:''}${p.ok?`<h2>C'est réussi si</h2><p class="okk">${esc(p.ok)}</p>`:''}${p.h||''}</div>${k?`<div class="df"><button class="go" data-done="${k}">${get(k)?'Déjà fait, fermer':"C'est fait"}</button></div>`:''}`;
  if(!D.open)D.showModal();D.scrollTop=0;document.documentElement.style.overflow='hidden'}
 D.addEventListener('close',()=>{document.documentElement.style.overflow='';if(back)document.querySelector(`section:not([hidden]) ${back}`)?.focus({preventScroll:true})});
 D.addEventListener('click',e=>{const k=e.target.dataset?.done;if(k){const neuf=!get(k);if(neuf){put(k,true);draw()}if(neuf&&/^w\d+p$/.test(k))D.addEventListener('close',()=>carnetEd(parseInt(k.slice(1))),{once:true});D.close()}else if(e.target.closest('[data-x]'))D.close()});
@@ -304,7 +351,15 @@ function sujets(){const n=errs().length,note=(i,p)=>{const v=Number(get('sj'+i+p
  const was=[...document.querySelectorAll('#sujets details')],first=GR.findIndex(g=>fait(g[2])<g[2].length*3);
  $('sujets').innerHTML=(n?`<button class="go" data-sj="err" style="width:100%;margin-bottom:14px">Refaire mes erreurs (${n})</button>`:'')+GR.map(([t,d,L],j)=>{const f=fait(L);return`<details class="gr"${(was[j]?was[j].open:j===first)?' open':''}><summary><i class="tile${j%2?'':' r'}">${j+1}</i><span><b>${t}</b><small>${d}<br>${f} partie${f>1?'s':''} faite${f>1?'s':''} sur ${L.length*3}</small></span>${arrow}</summary>${L.map(i=>`<div class="sj"><h3>${num(i)}. ${esc(SUJ[i].t)}</h3>${SUJ[i].oral?'<p><small>À l’examen, cette partie se passe à l’oral. L’écrire aide à la retenir.</small></p>':''}<div>${[0,1,2].map(p=>{const v=note(i,p);return`<button data-sj="#${i}.${p}"${v!==null?' class="ok"':''}>Partie ${p+1}<small>${v!==null?v+' / 20':'30 min'}</small></button>`}).join('')}</div></div>`).join('')}</details>`}).join('')}
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-sj]');if(b)exam(b.dataset.sj)});
-$('find').addEventListener('input',()=>fiches());
+$('find').addEventListener('input',()=>fiches());$('findc').addEventListener('input',()=>lcours());
+document.querySelector('main').addEventListener('click',e=>{const c=e.target.closest('[data-co]'),g=e.target.closest('[data-gu]'),v=e.target.closest('[data-go2]');if(c)lecon(c.dataset.co);else if(g)gopen(g.dataset.gu);else if(v)show(v.dataset.go2)});
+D.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(q('[data-ret]')){const[n,y]=ST.pop();D.replaceChildren(...n);D.scrollTop=y}
+ else if(b=q('[data-co]'))lecon(b.dataset.co,!b.dataset.nx);
+ else if(b=q('[data-fi2]')){const k=b.dataset.fi2;into(`<div class="dh"><button data-ret>Retour</button><h1 id="dt">${esc(K[k][0])}</h1><p>${src(k)}</p></div><div class="db">${FB(k)}<h2>Questions</h2>${QA(K[k][2])}</div>`,true)}
+ else if(b=q('[data-to]')){const h=D.querySelector('#s'+b.dataset.to);D.scrollTop+=h.getBoundingClientRect().top-D.getBoundingClientRect().top-12}
+ else if(b=q('[data-lu]')){put('l'+b.dataset.lu,true);draw();if(ST.length){const[n,y]=ST.pop();D.replaceChildren(...n);D.scrollTop=y}else D.close()}});
+D.addEventListener('close',()=>{ST=[]});
 // Schémas à compléter
 function schemas(){const card=k=>{const r=get('sc'+k),n=SCH[k][1].length,v=Number(r?.n),has=!!r&&Number.isFinite(v);return`<button data-sc="${k}"${has&&v===n?' class="ok"':''}>${FIG[k]}<b>${SCH[k][0]}</b><small>${has?(v===n?'Tout juste ✓':`${v} sur ${n}`):n+' noms à trouver'}</small></button>`};$('schemas').innerHTML=GS.map(([t,L])=>`<h3>${t}</h3><div class="sg">${L.map(card).join('')}</div>`).join('')}
 const plain=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^(le|la|les|l'|l’|un|une)\s*/,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -323,7 +378,7 @@ $('schemas').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');
 const CTQ=/document|la situation|ce risque chimique|même objection|collègue|stagiaire|Mme|M\. |Léa|Chloé|Sarah|Inès|Nadia|Hugo|Emma|Yanis|Camille|Sonia|Mehdi|Lina|chaque\.$/;
 let Q=null;
 function quickT(){const n=Object.keys(S).filter(k=>/^q\d{8}$/.test(k)&&get(k)).length;$('qtxt').textContent=n?`${n} soir${n>1?'s':''} court${n>1?'s':''} déjà fait${n>1?'s':''}. Questions rapides, sans feuille.`:'Des questions rapides, sans feuille ni stylo.'}
-function quick(m){const c=wk(),seen=new Set();for(let i=0;i<=c;i++){FI[i].forEach(k=>{if(k[0]!=='#')seen.add(k)});TH[i].forEach(x=>{if(x[0]==='cours')x.slice(1).forEach(k=>seen.add(k))})}
+function quick(m){const c=wk(),seen=new Set();for(let i=0;i<=c;i++){FI[i].forEach(k=>{if(k[0]!=='#')seen.add(k.replace('@',''))});TH[i].forEach(x=>{if(x[0]==='cours')x.slice(1).forEach(k=>seen.add(k))})}if(COUPES.some(k=>seen.has(k)))seen.add('coupe');
  const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},ok=e=>!CTQ.test(qz(e)[1]);
  const bad=sh(errs().filter(ok)).slice(0,Math.ceil(m/2)),rest=sh(SUJ.flatMap((s,a)=>s.q.map((q,b)=>[q[0],a+'-'+b])).filter(([k,e])=>seen.has(k)&&!bad.includes(e)&&ok(e)).map(x=>x[1]));
  Q={L:[...bad,...rest].slice(0,m),i:0,ok:0,m};qshow()}
@@ -357,14 +412,14 @@ function draw(){const c=wk(),s=stats(),[n,l]=left(),before=midnight()<dateOf(0),
  $('sub').textContent=`${s.c} cours fait${s.c>1?'s':''} sur ${TOT}`;braid();
  $('braidtxt').textContent=s.wd?`${s.wd} mèche${s.wd>1?'s':''} colorée${s.wd>1?'s':''} sur 22`:'Une semaine finie, une mèche colorée.';
  $('pct').textContent=Math.round(s.c/TOT*100)+' %';$('nums').innerHTML=[[s.pr,`mercredi${s.pr>1?'s':''} de pratique`],[Math.max(0,n),l]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
- $('wktitle').textContent=`Semaine ${c+1}, du ${fmt(dateOf(c))} au ${fmt(new Date(2026,11,34+7*c))}`;$('today').innerHTML=rows(c,true);const nx=next();$('goNext').innerHTML=nx?`Commencer ma séance<br><span style="font-weight:400;font-size:16px">${esc(tname(nx))}, ${x30(nx)}</span>`:'Semaine bouclée. Relire une fiche';$('goNext').dataset.open=nx||'';fiches();sujets();schemas();carnet();quickT();
+ $('wktitle').textContent=`Semaine ${c+1}, du ${fmt(dateOf(c))} au ${fmt(new Date(2026,11,34+7*c))}`;$('today').innerHTML=rows(c,true);const nx=next();$('goNext').innerHTML=nx?`Commencer ma séance<br><span style="font-weight:400;font-size:16px">${esc(tname(nx))}, ${x30(nx)}</span>`:'Semaine bouclée. Relire une fiche';$('goNext').dataset.open=nx||'';fiches();lcours();sujets();schemas();carnet();quickT();
  const late=[];for(let i=0;i<c;i++)[['p',W[i][2]],['a',name(W[i][0])],['b',name(W[i][1])]].forEach(([x,t])=>{if(!get(`w${i}${x}`))late.push(`w${i}${x}`)});
  $('late').innerHTML=late.length?`<h2>À rattraper, une chose à la fois</h2><div class="card">${late.slice(0,3).map(k=>task(k,0,'Semaine '+(split(k)[0]+1))).join('')}</div>${late.length>3?`<p><small>Et ${late.length-3} de plus dans le programme. La semaine du 19 avril est prévue pour ça.</small></p>`:''}`:'';
  const open=new Set([...document.querySelectorAll('details.w[open]')].map(e=>e.id)),wk1=i=>`<details class="w${i===c?' cur':''}" id="wk${i}"${open.has('wk'+i)?' open':''}><summary><i class="tile${i%2?'':i%4?' r r2':' r'}${full(i)?' ok':''}">${i+1}</i><span><b>${esc(W[i][0])}<br>${esc(W[i][1])}</b><small>${i===c?'<strong>Cette semaine</strong>, dès':'Dès'} le ${fmt(dateOf(i))}</small></span><span class="dots">${main3(i).map(x=>`<i class="${x?'on':''}"></i>`).join('')}</span></summary>${rows(i,i===c)}</details>`;
  $('p1').innerHTML=W.slice(0,TH0).map((_,i)=>wk1(i)).join('');$('p2').innerHTML=W.slice(TH0).map((_,i)=>wk1(i+TH0)).join('');
  $('prep').innerHTML=PREP.map((t,i)=>box('prep'+i,t)).join('');
  const th=W.slice(0,16).every((_,i)=>get(`w${i}a`)&&get(`w${i}b`));
- $('steps').innerHTML=[['Niveau 1 validé',get('w4a')],['Niveau 2 validé',get('w7b')],['Niveau 3 validé',get('w11a')],['Théorie finie',th],['Examen blanc 1',get('w16p')],['Examen blanc 2',get('w19p')],['Modèles trouvés',get('prep2')&&get('prep3')],['Prête pour le jour J',PREP.every((_,i)=>get('prep'+i))]].map(([t,o])=>`<div class="${o?'on':''}"><i></i><b>${t}</b><small>${o?'Fait':'À venir'}</small></div>`).join('')}
+ $('steps').innerHTML=[['Niveau 1 validé',get('w4b')],['Niveau 2 validé',get('w8a')],['Niveau 3 validé',get('w11b')],['Niveau 4 validé',th],['Examen blanc 1',get('w16p')],['Examen blanc 2',get('w19p')],['Modèles trouvés',get('prep2')&&get('prep3')],['Prête pour le jour J',PREP.every((_,i)=>get('prep'+i))]].map(([t,o])=>`<div class="${o?'on':''}"><i></i><b>${t}</b><small>${o?'Fait':'À venir'}</small></div>`).join('')}
 document.addEventListener('change',e=>{const k=e.target.dataset?.k;if(!k)return;const v=e.target.checked,p=e.target.closest('section').id;put(k,v);draw();document.querySelector(`#${p} [data-k="${k}"]`)?.focus({preventScroll:true})});
 
 function pics(){$('pics').innerHTML=PIC.map((t,i)=>{const v=get('ph'+i),ok=typeof v==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v);return `<div class="pic p${i}${ok?' has':''}"><i${ok?` style="background-image:url(${v})"`:''}></i>${ok?`<button data-del="${i}" aria-label="Retirer la photo">×</button>`:`<span>+ photo</span><input type="file" accept="image/*" data-pic="${i}" aria-label="${t}">`}<em>${t}</em></div>`}).join('')}
@@ -396,18 +451,18 @@ $('tries').onclick=e=>{const k=e.target.dataset.x;if(k){put(k,null);runs()}};
 const flash=async(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='Copié'}catch{b.textContent="La copie n'a pas marché"}setTimeout(()=>b.textContent=o,2000)};
 $('copy').onclick=e=>{const s=stats(),c=wk(),d=['p','a','b','f1','f2','f3'].filter(x=>get(`w${c}${x}`)).length;flash(e.target,`Mon CAP coiffure, semaine ${c+1} sur 22\nCette semaine : ${d} tâche${d>1?'s':''} sur 6\nCours : ${s.c} sur ${TOT}\nMercredis de pratique : ${s.pr}\n${Math.max(0,left()[0])} ${left()[1]}`)};
 $('save').onclick=e=>flash(e.target,JSON.stringify(Object.fromEntries(Object.entries(S).filter(([k])=>!k.startsWith('ph')))));
-$('load').onclick=()=>{try{const o=JSON.parse($('code').value);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;let n=0;for(const[k,x]of Object.entries(o))if(/^(w\d+[pab]|w\d+f\d|why\d|prep\d|try\d+|exam|sj\d{2,3}|err|c\d+|sc[a-z]+|q\d{8})$/.test(k)&&x&&'v'in x){put(k,x.v);n++}if(!n)throw 0;$('code').value='';$('savemsg').textContent='Tout est remis en place.';all()}catch{$('savemsg').textContent="Ce code n'est pas une sauvegarde."}};
+$('load').onclick=()=>{try{const o=JSON.parse($('code').value);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;let n=0;for(const[k,x]of Object.entries(o))if(/^(w\d+[pab]|w\d+f\d|why\d|prep\d|try\d+|exam|sj\d{2,3}|err|c\d+|sc[a-z]+|q\d{8}|l[a-zA-Z]+\d?)$/.test(k)&&x&&'v'in x){put(k,x.v);n++}if(!n)throw 0;$('code').value='';$('savemsg').textContent='Tout est remis en place.';all()}catch{$('savemsg').textContent="Ce code n'est pas une sauvegarde."}};
 
 document.querySelector('#v-exam').addEventListener('click',e=>{const g=e.target.closest('[data-go]')?.dataset.go;if(g)scrollTo(0,$('h-'+g).getBoundingClientRect().top+scrollY-16)});
 const all=()=>{draw();fields();runs();tick()};
-function show(v){for(const b of $('nav').children){const o=b.dataset.v===v;o?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('v-'+b.dataset.v).hidden=!o}scrollTo(0,0);if(v==='prog'){const e=$('wk'+wk());e.open=true}}
+function show(v){for(const b of $('nav').children)(b.dataset.v===v||(v==='prog'&&b.dataset.v==='jour'))?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!=='v-'+v);scrollTo(0,0);if(v==='prog'){const e=$('wk'+wk());e.open=true}}
 $('nav').onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v)show(v)};
 pics();all();show('jour');setInterval(()=>{if(R.at)tick()},500);
 let seen=midnight().getTime();document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(seen!==midnight().getTime()){seen=midnight().getTime();draw()}}});
 status('Progression enregistrée sur ce téléphone.');
 // Synchronisation si la personne connectée a le droit d'écrire ; sinon tout reste sur le téléphone.
 (async()=>{try{const db=await window.claude?.use?.('db');if(!db)return;col=db.collection('suivi');
- col.onSnapshot(q=>{let ch=false;const far={};q.docs.forEach(d=>{const x=d.data();if(!x||!/^(w\d+[pab]|w\d+f\d|why\d|prep\d|try\d+|exam|sj\d{2,3}|err|c\d+|sc[a-z]+|q\d{8})$/.test(d.id))return;far[d.id]=x.t;if(!S[d.id]||x.t>S[d.id].t){S[d.id]={v:x.v,t:x.t};ch=true}});
+ col.onSnapshot(q=>{let ch=false;const far={};q.docs.forEach(d=>{const x=d.data();if(!x||!/^(w\d+[pab]|w\d+f\d|why\d|prep\d|try\d+|exam|sj\d{2,3}|err|c\d+|sc[a-z]+|q\d{8}|l[a-zA-Z]+\d?)$/.test(d.id))return;far[d.id]=x.t;if(!S[d.id]||x.t>S[d.id].t){S[d.id]={v:x.v,t:x.t};ch=true}});
  if(ch){keep();all()}
  if(!q.metadata?.fromCache&&!ready){ready=true;status('Progression enregistrée et synchronisée.');for(const k in S)if(!(far[k]>=S[k].t))push(k)}},()=>{col=null;status('Progression enregistrée sur ce téléphone.')})}catch{col=null}})();
 }
